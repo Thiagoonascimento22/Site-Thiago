@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thiago Solutions — I.A de Vendas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06060a;--surface:#0e0e14;--surface2:#16161f;--border:rgba(255,255,255,.07);
+  --accent:#ff5c1a;--accent2:#ff8c4a;--gold:#f5c842;
+  --text:#f2f0eb;--muted:#7a7870;--faint:#2a2825;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.5}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 6%;display:flex;align-items:center;justify-content:space-between;background:rgba(6,6,10,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;letter-spacing:-.03em;color:var(--text);display:flex;align-items:center;gap:10px}
+.logo-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.8)}}
+.nav-cta{background:var(--accent);color:#fff;font-family:'DM Sans',sans-serif;font-weight:500;font-size:13.5px;padding:10px 22px;border-radius:100px;text-decoration:none;transition:all .2s;border:none;cursor:pointer}
+.nav-cta:hover{background:var(--accent2);transform:translateY(-1px)}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 6% 80px;position:relative;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+.orb-1{width:500px;height:500px;background:radial-gradient(circle,rgba(255,92,26,.18),transparent 70%);top:-100px;left:-150px;animation:float1 8s ease-in-out infinite}
+.orb-2{width:400px;height:400px;background:radial-gradient(circle,rgba(245,200,66,.1),transparent 70%);top:20%;right:-100px;animation:float2 10s ease-in-out infinite}
+.orb-3{width:300px;height:300px;background:radial-gradient(circle,rgba(255,92,26,.08),transparent 70%);bottom:10%;left:20%;animation:float3 12s ease-in-out infinite}
+@keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,30px)}}
+@keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,40px)}}
+@keyframes float3{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-40px)}}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,92,26,.1);border:1px solid rgba(255,92,26,.25);border-radius:100px;padding:6px 16px;font-size:12px;font-weight:500;color:var(--accent2);letter-spacing:.06em;text-transform:uppercase;margin-bottom:28px;animation:fadeUp .8s ease both}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(42px,7vw,88px);font-weight:800;line-height:1.0;letter-spacing:-.04em;margin-bottom:24px;animation:fadeUp .8s .1s ease both}
+.hero h1 .accent{color:var(--accent)}
+.hero h1 .line2{display:block;color:var(--muted)}
+.hero-sub{font-size:clamp(16px,2.2vw,20px);color:var(--muted);max-width:520px;margin:0 auto 44px;font-weight:300;line-height:1.65;animation:fadeUp .8s .2s ease both}
+.hero-sub strong{color:var(--text);font-weight:500}
+.hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeUp .8s .3s ease both}
+.btn-primary{background:var(--accent);color:#fff;font-family:'DM Sans',sans-serif;font-weight:500;font-size:15px;padding:14px 32px;border-radius:100px;text-decoration:none;transition:all .2s;box-shadow:0 8px 32px rgba(255,92,26,.3)}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 12px 40px rgba(255,92,26,.4)}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:400;font-size:15px;padding:14px 28px;border-radius:100px;text-decoration:none;transition:all .2s}
+.btn-ghost:hover{border-color:rgba(255,255,255,.2);color:var(--text)}
+.hero-numbers{display:flex;gap:0;margin-top:72px;border:1px solid var(--border);border-radius:20px;overflow:hidden;background:var(--surface);animation:fadeUp .8s .4s ease both;max-width:680px;width:100%}
+.hero-num{flex:1;padding:28px 24px;text-align:center;border-right:1px solid var(--border)}
+.hero-num:last-child{border-right:none}
+.hero-num-val{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--accent);letter-spacing:-.04em;line-height:1;margin-bottom:6px}
+.hero-num-lbl{font-size:12px;color:var(--muted);font-weight:400;letter-spacing:.02em}
+section{padding:100px 6%}
+.section-label{font-size:11px;font-weight:600;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;display:block}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(30px,4vw,52px);font-weight:800;line-height:1.1;letter-spacing:-.03em;margin-bottom:16px}
+.section-sub{font-size:17px;color:var(--muted);font-weight:300;max-width:480px;line-height:1.65}
+.como{background:var(--surface)}
+.como-inner{max-width:1100px;margin:0 auto}
+.como-header{margin-bottom:60px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0}
+.step{padding:36px 32px;border:1px solid var(--border);border-left:none;position:relative;transition:background .2s}
+.step:first-child{border-left:1px solid var(--border);border-radius:16px 0 0 16px}
+.step:last-child{border-radius:0 16px 16px 0}
+.step:hover{background:var(--surface2)}
+.step-num{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.step-num::after{content:'';flex:1;height:1px;background:rgba(255,92,26,.2)}
+.step-icon{font-size:28px;margin-bottom:14px}
+.step h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:10px;letter-spacing:-.02em}
+.step p{font-size:14px;color:var(--muted);line-height:1.65;font-weight:300}
+.resultados{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.result-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.result-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px 24px;transition:all .2s}
+.result-card:hover{border-color:rgba(255,92,26,.3);transform:translateY(-2px)}
+.result-card:first-child{grid-column:span 2;background:linear-gradient(135deg,rgba(255,92,26,.12),var(--surface));border-color:rgba(255,92,26,.2)}
+.result-val{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:6px}
+.result-val.accent{color:var(--accent)}
+.result-val.gold{color:var(--gold)}
+.result-lbl{font-size:13px;color:var(--muted);font-weight:300}
+.servicos-bg{background:var(--surface)}
+.servicos-inner{max-width:1100px;margin:0 auto}
+.servicos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:60px}
+.servico{background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:36px;transition:all .25s;position:relative;overflow:hidden}
+.servico::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent);opacity:0;transition:opacity .2s}
+.servico:hover{border-color:rgba(255,92,26,.25);transform:translateY(-3px)}
+.servico:hover::before{opacity:1}
+.servico-icon{width:48px;height:48px;border-radius:12px;background:rgba(255,92,26,.1);border:1px solid rgba(255,92,26,.2);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:22px}
+.servico h3{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
+.servico p{font-size:14.5px;color:var(--muted);line-height:1.7;font-weight:300}
+.servico-tag{display:inline-block;margin-top:20px;font-size:11px;font-weight:600;color:var(--accent);background:rgba(255,92,26,.1);border:1px solid rgba(255,92,26,.15);padding:4px 12px;border-radius:100px;letter-spacing:.05em;text-transform:uppercase}
+.cta-section{max-width:800px;margin:0 auto;text-align:center;padding:120px 6%}
+.cta-glow{position:relative;display:inline-block;margin-top:44px}
+.cta-glow::before{content:'';position:absolute;inset:-2px;border-radius:100px;background:linear-gradient(135deg,var(--accent),var(--gold));z-index:-1;filter:blur(12px);opacity:.5}
+.btn-big{display:inline-block;background:var(--accent);color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:17px;padding:18px 48px;border-radius:100px;text-decoration:none;transition:all .2s;letter-spacing:-.01em;box-shadow:0 8px 40px rgba(255,92,26,.4)}
+.btn-big:hover{background:var(--accent2);transform:translateY(-2px)}
+footer{padding:40px 6%;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;color:var(--text)}
+.footer-copy,.footer-contact{font-size:13px;color:var(--muted)}
+.footer-contact a{color:var(--accent);text-decoration:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:768px){
+  .steps{grid-template-columns:1fr}
+  .step{border-left:1px solid var(--border)!important;border-radius:0!important;border-top:none}
+  .step:first-child{border-top:1px solid var(--border)!important;border-radius:16px 16px 0 0!important}
+  .step:last-child{border-radius:0 0 16px 16px!important}
+  .resultados{grid-template-columns:1fr}
+  .result-cards{grid-template-columns:1fr}
+  .result-card:first-child{grid-column:span 1}
+  .hero-numbers{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo"><div class="logo-dot"></div>Thiago Solutions</div>
+  <a href="#contato" class="nav-cta">Quero saber mais</a>
+</nav>
+
+<section class="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="hero-badge">I.A de Vendas 24h por dia</div>
+  <h1>Sua empresa vendendo<br><span class="accent">sem parar.</span><span class="line2">Com inteligência artificial.</span></h1>
+  <p class="hero-sub">Implantamos uma <strong>I.A de vendas</strong> que atende seus leads no WhatsApp, conduz a conversa e fecha negócios — enquanto você foca no que importa.</p>
+  <div class="hero-ctas">
+    <a href="#contato" class="btn-primary">Quero implantar a I.A</a>
+    <a href="#como-funciona" class="btn-ghost">Como funciona →</a>
+  </div>
+  <div class="hero-numbers">
+    <div class="hero-num"><div class="hero-num-val">15x</div><div class="hero-num-lbl">ROI médio gerado</div></div>
+    <div class="hero-num"><div class="hero-num-val">24h</div><div class="hero-num-lbl">Atendimento contínuo</div></div>
+    <div class="hero-num"><div class="hero-num-val">+38</div><div class="hero-num-lbl">Vendas em 30 dias</div></div>
+  </div>
+</section>
+
+<section class="como" id="como-funciona">
+  <div class="como-inner">
+    <div class="como-header reveal">
+      <span class="section-label">Processo</span>
+      <h2 class="section-title">Da conversa<br>ao fechamento.</h2>
+      <p class="section-sub">A I.A conduz o lead do primeiro contato até a matrícula — de forma natural, humanizada e sem parecer robô.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><div class="step-num">01</div><div class="step-icon">📱</div><h3>Disparo inteligente</h3><p>Enviamos mensagens via WhatsApp Business API pra sua lista de leads com templates aprovados pela Meta.</p></div>
+      <div class="step"><div class="step-num">02</div><div class="step-icon">🤖</div><h3>I.A entra em ação</h3><p>Quando o lead responde, a I.A assume — se apresenta, qualifica o interesse e conduz a conversa com naturalidade.</p></div>
+      <div class="step"><div class="step-num">03</div><div class="step-icon">💬</div><h3>Contorno de objeções</h3><p>A I.A já sabe responder as principais objeções do seu mercado — preço, tempo, confiança — e avança para o fechamento.</p></div>
+      <div class="step"><div class="step-num">04</div><div class="step-icon">✅</div><h3>Venda fechada</h3><p>O lead recebe o link de pagamento e a confirmação. Você acompanha tudo em tempo real no painel de controle.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="resultados">
+  <div class="resultados">
+    <div class="reveal">
+      <span class="section-label">Resultados reais</span>
+      <h2 class="section-title">Números que<br>falam por si.</h2>
+      <p class="section-sub">Primeiro mês de operação com I.A de vendas ativa no WhatsApp. Sem equipe de vendas. Sem call center.</p>
+    </div>
+    <div class="result-cards reveal">
+      <div class="result-card"><div class="result-val accent">R$ 74.398</div><div class="result-lbl">Faturamento bruto em 30 dias</div></div>
+      <div class="result-card"><div class="result-val">15.49x</div><div class="result-lbl">ROI sobre investimento</div></div>
+      <div class="result-card"><div class="result-val gold">38</div><div class="result-lbl">Vendas fechadas pela I.A</div></div>
+      <div class="result-card"><div class="result-val">R$ 4.804</div><div class="result-lbl">Investimento total no mês</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="servicos-bg" id="servicos">
+  <div class="servicos-inner">
+    <div class="reveal">
+      <span class="section-label">O que fazemos</span>
+      <h2 class="section-title">Tudo que sua empresa<br>precisa pra escalar.</h2>
+    </div>
+    <div class="servicos-grid">
+      <div class="servico reveal"><div class="servico-icon">🧠</div><h3>I.A de Vendas no WhatsApp</h3><p>Treinamos uma inteligência artificial com o DNA da sua empresa — produto, objeções, tom de voz — e colocamos pra vender 24h por dia.</p><span class="servico-tag">Core</span></div>
+      <div class="servico reveal"><div class="servico-icon">📊</div><h3>Painel de controle em tempo real</h3><p>Dashboard com ROI, faturamento, conversas ativas e compradores. Você acompanha cada venda sendo gerada em tempo real.</p><span class="servico-tag">Incluso</span></div>
+      <div class="servico reveal"><div class="servico-icon">🚀</div><h3>Disparos em massa inteligentes</h3><p>Enviamos mensagens pra milhares de leads via WhatsApp Business API com templates aprovados e rastreamento completo.</p><span class="servico-tag">Incluso</span></div>
+      <div class="servico reveal"><div class="servico-icon">🎯</div><h3>Treinamento e otimização contínua</h3><p>Monitoramos a performance da I.A semana a semana e ajustamos o script de vendas para maximizar conversão.</p><span class="servico-tag">Ongoing</span></div>
+      <div class="servico reveal"><div class="servico-icon">🔗</div><h3>Integração com sua plataforma</h3><p>Conectamos com Hotmart, Greenn, Kiwify e qualquer checkout. A I.A sabe quando uma venda foi feita e reage automaticamente.</p><span class="servico-tag">Integração</span></div>
+      <div class="servico reveal"><div class="servico-icon">👤</div><h3>Pipeline de leads visual</h3><p>Kanban completo com todos os leads organizados por estágio — desde o primeiro contato até a matrícula confirmada.</p><span class="servico-tag">Incluso</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="cta-section reveal">
+    <span class="section-label">Próximo passo</span>
+    <h2 class="section-title">Pronto pra ver a I.A<br>vendendo pra você?</h2>
+    <p style="color:var(--muted);font-size:17px;margin-top:16px;font-weight:300">Conversa rápida pra entender seu negócio e te mostrar como a operação funcionaria na prática.</p>
+    <div class="cta-glow">
+      <a href="https://wa.me/5544998500211?text=Ol%C3%A1%20Thiago%2C%20quero%20saber%20mais%20sobre%20a%20I.A%20de%20Vendas" class="btn-big" target="_blank">Falar com o Thiago no WhatsApp →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Thiago Solutions</div>
+  <div class="footer-copy">© 2026 — I.A de Vendas</div>
+  <div class="footer-contact"><a href="https://wa.me/5544998500211" target="_blank">+55 44 99850-0211</a></div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)} });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+window.addEventListener('scroll',()=>{
+  document.querySelector('nav').style.borderBottomColor = window.scrollY>50?'rgba(255,255,255,.1)':'rgba(255,255,255,.07)';
+});
+</script>
+</body>
+</html>
